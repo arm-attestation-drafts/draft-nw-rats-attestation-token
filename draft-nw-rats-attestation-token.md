@@ -236,7 +236,6 @@ A non debugged Arm platform will be in arm-platform-lifecycle-secured state.
 
 This claim MUST be present in a CCA Platform attestation token.
 
-TODO, check the correct lifecycle state diagram and add it in the subsequent revision.
 
 The CDDL representation is shown below.
 {{tab-states-map}} provides the mappings between the lifecycle states and the associated description.
@@ -264,7 +263,6 @@ of the Arm platform. As an example, these may include a description of the level
 of physical memory protection which is provided.
 
 The Arm platform config byte string contains implementation information that is provided by the chip vendor and the device vendor.
-TODO Add the System level properties applicable here, when clear identified.
 
 The layout and encoding of this information is IMPLEMENTATION DEFINED.
 
@@ -366,7 +364,6 @@ The Measurement Value attribute (key=2) represents a hash of the state of the so
 in memory at the time it was initialized. The measurement values are implemented such that the values can
 only be extended rather than set. The values are initialised to 0, so the value reported in attestation will be
 H( 0 || H(software component)).
-TODO Check if LFA is supported on this profile and then update?
 
 The value MUST be a cryptographic hash of 256 bits or stronger.
 
@@ -394,6 +391,12 @@ This attribute MUST be present in an Arm Platform software component.
 The Measurement Description attribute (key=6) contains a string identifying the
 hash algorithm used to compute the corresponding Measurement Value.
 The string SHOULD be encoded according to "Hash Name String" in the "Named Information Hash Algorithm Registry" {{!IANA.named-information}}.
+
+#### Live Firmware Activation support
+The Live Firmware Activation (LFA) support attribute (key=7) indicates whether the component is subject to Live Firmware Activation.
+If the attribute is set to false, the component will not be updated before the next Platform software update.
+
+The Live Firmware Activation support attribute of the Arm Normal World Platform software component is optional.
 
 ### Arm Platform Hash Algorithm ID
 {: #sec-arm-platform-hash-algm-id}
