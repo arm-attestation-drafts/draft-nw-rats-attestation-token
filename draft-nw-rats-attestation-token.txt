@@ -4,8 +4,8 @@
 
 Remote ATtestation ProcedureS                               Y. Deshpande
 Internet-Draft                                                   Arm Ltd
-Intended status: Informational                          26 November 2026
-Expires: 30 May 2027
+Intended status: Informational                          30 November 2026
+Expires: 3 June 2027
 
 
              Arm's Normal World Platform Attestation Token
@@ -51,7 +51,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 30 May 2027.
+   This Internet-Draft will expire on 3 June 2027.
 
 Copyright Notice
 
@@ -313,9 +313,6 @@ arm-platform-implementation-id = (
 
    This claim MUST be present in a CCA Platform attestation token.
 
-   TODO, check the correct lifecycle state diagram and add it in the
-   subsequent revision.
-
    The CDDL representation is shown below.  Table 1 provides the
    mappings between the lifecycle states and the associated description.
 
@@ -376,8 +373,7 @@ arm-platform-lifecycle = (
 
    The Arm platform config byte string contains implementation
    information that is provided by the chip vendor and the device
-   vendor.  TODO Add the System level properties applicable here, when
-   clear identified.
+   vendor.
 
    The layout and encoding of this information is IMPLEMENTATION
    DEFINED.
@@ -391,7 +387,7 @@ arm-platform-lifecycle = (
    This claim MUST be present in a Arm Platform attestation token.
 
    arm-platform-config-label = 2401 ; Arm platform config
-                                    ; TBD: add to IANA registration
+
    arm-platform-config-type = bytes
 
    arm-platform-config = (
@@ -427,16 +423,16 @@ arm-platform-lifecycle = (
    The Arm platform client ID claim MUST be present in a CCA platform
    token.
 
-arm-platform-client-id-label = 2394 ; Arm platform namespace
+   arm-platform-client-id-label = 2394 ; Arm platform namespace
 
-arm-platform-client-id-nw = 3 ; TO DO check the correct value for NW Client
+   arm-platform-client-id-nw = 0 ;
 
-arm-platform-client-id-type =
-    arm-platform-client-id-rmsd
+   arm-platform-client-id-type =
+       arm-platform-client-id-rmsd
 
-arm-platform-client-id = (
-    arm-platform-client-id-label => arm-platform-client-id-type
-)
+   arm-platform-client-id = (
+       arm-platform-client-id-label => arm-platform-client-id-type
+   )
 
 3.3.6.  Arm Platform TBB ROTPK
 
@@ -491,21 +487,21 @@ arm-platform-tbb-rotpk = (
    and provide an answer in form of an "high level" Attestation Result,
    which may or may not include the original Software Components claim.
 
- arm-platform-sw-components-label = 2399 ; PSA software components
+arm-platform-sw-components-label = 2399 ; Arm platform software components
 
- arm-platform-sw-component = {
-   ? 1 => text,                   ; component type
-     2 => arm-platform-hash-type, ; measurement value
-   ? 4 => text,                   ; version
-     5 => arm-platform-hash-type, ; signer id
-   ? 6 => text,                   ; hash algorithm identifier
-   ? 7 => bool,                   ; live firmware activation supported
-   ? 8 => [ + arm-platform-hash-type ],    ; list of countersigner ids
- }
+arm-platform-sw-component = {
+  ? 1 => text,                   ; component type
+    2 => arm-platform-hash-type, ; measurement value
+  ? 4 => text,                   ; version
+    5 => arm-platform-hash-type, ; signer id
+  ? 6 => text,                   ; hash algorithm identifier
+  ? 7 => bool,                   ; live firmware activation supported
+  ? 8 => [ + arm-platform-hash-type ],    ; list of countersigner ids
+}
 
- arm-platform-sw-components = (
-     arm-platform-sw-components-label => [ + arm-platform-sw-component ]
- )
+arm-platform-sw-components = (
+    arm-platform-sw-components-label => [ + arm-platform-sw-component ]
+)
 
 3.4.1.1.  Component Type
 
@@ -523,8 +519,7 @@ arm-platform-tbb-rotpk = (
    initialized.  The measurement values are implemented such that the
    values can only be extended rather than set.  The values are
    initialised to 0, so the value reported in attestation will be H(
-   0 || H(software component)).  TODO Check if LFA is supported on this
-   profile and then update?
+   0 || H(software component)).
 
    The value MUST be a cryptographic hash of 256 bits or stronger.
 
@@ -557,6 +552,16 @@ arm-platform-tbb-rotpk = (
    Name String" in the "Named Information Hash Algorithm Registry"
    [IANA.named-information].
 
+3.4.1.6.  Live Firmware Activation support
+
+   The Live Firmware Activation (LFA) support attribute (key=7)
+   indicates whether the component is subject to Live Firmware
+   Activation.  If the attribute is set to false, the component will not
+   be updated before the next Platform software update.
+
+   The Live Firmware Activation support attribute of the Arm Normal
+   World Platform software component is optional.
+
 3.4.2.  Arm Platform Hash Algorithm ID
 
    The Arm platform hash algorithm ID claim is a text string that
@@ -569,12 +574,11 @@ arm-platform-tbb-rotpk = (
    The Arm platform hash algorithm ID claim MUST be present in an Arm
    platform token.
 
-  arm-platform-hash-algo-id-label = 2402 ; Arm platform range
-                                         ; TBD: add to IANA registration
+   arm-platform-hash-algo-id-label = 2402 ; Arm platform range
 
-  arm-platform-hash-algo-id = (
-      arm-platform-hash-algo-id-label => text
-  )
+   arm-platform-hash-algo-id = (
+       arm-platform-hash-algo-id-label => text
+   )
 
 3.5.  Verification Claims
 
