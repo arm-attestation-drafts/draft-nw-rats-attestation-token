@@ -313,9 +313,6 @@ arm-platform-implementation-id = (
 
    This claim MUST be present in a CCA Platform attestation token.
 
-   TODO, check the correct lifecycle state diagram and add it in the
-   subsequent revision.
-
    The CDDL representation is shown below.  Table 1 provides the
    mappings between the lifecycle states and the associated description.
 
@@ -376,8 +373,7 @@ arm-platform-lifecycle = (
 
    The Arm platform config byte string contains implementation
    information that is provided by the chip vendor and the device
-   vendor.  TODO Add the System level properties applicable here, when
-   clear identified.
+   vendor.
 
    The layout and encoding of this information is IMPLEMENTATION
    DEFINED.
@@ -523,8 +519,7 @@ arm-platform-sw-components = (
    initialized.  The measurement values are implemented such that the
    values can only be extended rather than set.  The values are
    initialised to 0, so the value reported in attestation will be H(
-   0 || H(software component)).  TODO Check if LFA is supported on this
-   profile and then update?
+   0 || H(software component)).
 
    The value MUST be a cryptographic hash of 256 bits or stronger.
 
@@ -556,6 +551,16 @@ arm-platform-sw-components = (
    Measurement Value.  The string SHOULD be encoded according to "Hash
    Name String" in the "Named Information Hash Algorithm Registry"
    [IANA.named-information].
+
+3.4.1.6.  Live Firmware Activation support
+
+   The Live Firmware Activation (LFA) support attribute (key=7)
+   indicates whether the component is subject to Live Firmware
+   Activation.  If the attribute is set to false, the component will not
+   be updated before the next Platform software update.
+
+   The Live Firmware Activation support attribute of the Arm Normal
+   World Platform software component is optional.
 
 3.4.2.  Arm Platform Hash Algorithm ID
 
