@@ -1,4 +1,4 @@
-arm-platform-sw-components-label = 2399 ; PSA software components
+arm-platform-sw-components-label = 2399 ; Arm platform software components
 
 arm-platform-sw-component = {
   ? 1 => text,                   ; component type

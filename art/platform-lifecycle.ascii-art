@@ -1,0 +1,36 @@
+                 .--------------------------.
+                 | Device Assembly and Test |
+                 '------------+-------------'
+                              | Device
+                              | Lockdown
+                              v
+                .---------------------------------.
+                | Platform Security Provisioning  |
+                '-------------+-------------------'
+                              |
+               Provisioning   |  
+                 Lockdown     |                       
+                              v                      
+                      .----------------.             
+       .--------------+    Secured     |    
+       |              '-+--------------'            
+      Non               |          ^     
+  Recoverable       RM Debug       |    
+  Platform Debug      Enable       |  Recoverable         
+       |                |          |  Platform Debug         
+       |                v          |          
+       |              .---------- -+--.    
+       |              |   Platform    |      
+       |              |    Debug      |      
+       |              '------+--------'      
+       |                     |  Non Recoverable 
+       |                     |               
+       |            .--------V------.         
+       '----------->+   Terminate   |
+                    '---------------'
+                            |
+                            |
+                            v
+                    .----------------.
+                    | Decommissioned |
+                    '----------------'
