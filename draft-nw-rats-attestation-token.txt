@@ -4,8 +4,8 @@
 
 Remote ATtestation ProcedureS                               Y. Deshpande
 Internet-Draft                                                   Arm Ltd
-Intended status: Informational                          30 November 2026
-Expires: 3 June 2027
+Intended status: Informational                           1 December 2026
+Expires: 4 June 2027
 
 
              Arm's Normal World Platform Attestation Token
@@ -51,7 +51,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 3 June 2027.
+   This Internet-Draft will expire on 4 June 2027.
 
 Copyright Notice
 
@@ -89,6 +89,7 @@ Table of Contents
        3.4.2.  Arm Platform Hash Algorithm ID
      3.5.  Verification Claims
        3.5.1.  Verification Service Indicator
+       3.5.2.  Token Encoding and Signing
    4.  Security Considerations
    5.  IANA Considerations
    6.  References
@@ -284,7 +285,7 @@ arm-platform-implementation-id = (
    The EAT eat_profile (claim key 265) is used.
 
    The format of the Arm platform profile claim is defined as a text
-   string of value "tag:arm.com,2026:cca_platform#2.0.0".
+   string of value "tag:arm.com,2026:arm_nw_platform#1.0.0".
 
    This claim MUST be present in an Arm Platform attestation token.
 
@@ -616,13 +617,58 @@ arm-platform-sw-components = (
    the hint in the same way as it would treat any other information
    provided by an external party, which includes attacker-provided data.
 
+3.5.2.  Token Encoding and Signing
+
+   The Arm Normal World platform attestation token is encoded in CBOR
+   [STD94] format.  The CBOR representation of a platform attestation
+   token MUST be "valid" according to the definition in Section 1.2 of
+   [STD94].  Besides, only definite-length string, arrays, and maps are
+   allowed.
+
+   The Arm Normal World platform reference profile is designed to not
+   emit CBOR preferred serializations (Section 4.1 of [STD94]).  This
+   profile assumes that the Verifier MUST be a variation-tolerant CBOR
+   decoder.
+
+   Cryptographic protection is obtained by wrapping the NW Platform
+   claims set in a COSE Web Token (CWT) [RFC8392].  The signature
+   structure MUST be a tagged (18) COSE_Sign1 [STD96].
+
+   Acknowledging the variety of markets, regulations and use cases in
+   which the NW platform attestation token can be used, the baseline
+   profile does not impose any strong requirement on the cryptographic
+   algorithms that need to be supported by Attesters and Verifiers.  The
+   flexibility provided by the COSE format should be sufficient to deal
+   with the level of cryptographic agility needed to adapt to specific
+   use cases.  It is RECOMMENDED that commonly adopted algorithms are
+   used, such as those discussed in [COSE-ALGS].  It is expected that
+   receivers will accept a wider range of algorithms, while Attesters
+   would produce platform tokens using only one such algorithm.
+
+   The NW Arm Platform token is always directly signed by the NW Arm
+   Platform RoT.  Therefore, the Platform claims-set is never carried in
+   a Detached EAT bundle (Section 5 of [EAT]).
+
 4.  Security Considerations
 
-   TODO Security
+   This specification re-uses the EAT specification and therefore the
+   CWT specification.  Hence, the security and privacy considerations of
+   those specifications apply here as well.
+
+   Attestation tokens contain information that may be unique to a device
+   and therefore they may allow signaling out an individual device for
+   tracking purposes.  Deployments that have privacy requirements must
+   take appropriate measures such as provision anonymous/pseudonym keys
+   for Claims or end to end caims encryption.
+
+   Ay specific solution is beyond the scope of this specification.
 
 5.  IANA Considerations
 
-   This document has no IANA actions.
+   As of Revision 00, the NW Arm platform token claims set defined in
+   this profile, shares the same labels as defined in the [CCA-TOKEN].
+   Refer to IANA Section defined in [CCA-TOKEN], for registration of the
+   claims defined in this specification.
 
 6.  References
 
@@ -682,6 +728,10 @@ arm-platform-sw-components = (
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
+   [RFC8392]  Jones, M., Wahlstroem, E., Erdtman, S., and H. Tschofenig,
+              "CBOR Web Token (CWT)", RFC 8392, DOI 10.17487/RFC8392,
+              May 2018, <https://www.rfc-editor.org/rfc/rfc8392>.
+
    [STD94]    Bormann, C. and P. Hoffman, "Concise Binary Object
               Representation (CBOR)", STD 94, RFC 8949,
               DOI 10.17487/RFC8949, December 2020,
@@ -698,6 +748,14 @@ arm-platform-sw-components = (
               boot.html>.
 
 6.2.  Informative References
+
+   [CCA-TOKEN]
+              Frost, S., Fossati, T., Deshpande, Y., and G. Mandyam,
+              "Arm's Confidential Compute Architecture Reference
+              Attestation Token", Work in Progress, Internet-Draft,
+              draft-ffm-rats-cca-token-05, 26 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ffm-rats-cca-
+              token-05>.
 
    [I-D.kdyxy-rats-tdx-eat-profile]
               Kostal, G., Dittakavi, S., Yeluri, R., Xia, H., and J. Yu,
@@ -721,7 +779,8 @@ arm-platform-sw-components = (
 
 Acknowledgments
 
-   TODO acknowledge.
+   The authors would like to thank Paul Howard and Tamas Ban from Arm
+   for their useful guidance that helped shape this document.
 
 Contributors
 
