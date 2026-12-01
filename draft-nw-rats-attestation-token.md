@@ -72,6 +72,10 @@ informative:
   I-D.kdyxy-rats-tdx-eat-profile:
   I-D.mandyam-rats-qwestoken:
   CCA-TOKEN:  I-D.draft-ffm-rats-cca-token
+  NW-ENDORSEMENTS: I-D.draft-yd-nw-rats-endorsements
+  COSE-X509: RFC9360
+  RATS-CoRIM: I-D.ietf-rats-corim
+
 entity:
   SELF: "RFCthis"
 
@@ -110,6 +114,9 @@ The reader is assumed to be familiar with the terms and concepts introduced in {
 The terms Attester, Relying Party, Verifier, Attestation Result, Target Environment,
 Attesting Environment and Evidence are defined in [RFC9334].
 We use the term "receiver" to refer to Relying Parties and Verifiers.
+Throughout the document, the term Normal World (NW) is heavily used to refer to the
+security domain (layer or environment), running the Attestation Client,
+from where the NW Platform attestation token, is invoked.
 
    RoT:
       Root of Trust, the minimal set of software, hardware and data that
@@ -130,7 +137,7 @@ We use the term "receiver" to refer to Relying Parties and Verifiers.
       scheduling for other worlds.
 
 # Arm Normal World Platform Claims
-
+{: #sec-nw-platform-claims}
 The set of claims for the Arm Normal World Platform token are as follows:
 
 ~~~
@@ -441,6 +448,9 @@ anchor to verify the digital signature, it uses the hint in the same way
 as it would treat any other information provided by an external party,
 which includes attacker-provided data.
 
+## Reference Profile
+{: #sec-reference-profile}
+
 
 ### Token Encoding and Signing
 {: #sec-token-encoding-and-signing}
@@ -468,6 +478,65 @@ using only one such algorithm.
 The NW Arm Platform token is always directly signed by the NW Arm Platform RoT.
 Therefore, the Platform claims-set is never carried in a Detached EAT bundle ({{Section 5 of EAT}}).
 
+### Freshness Model
+
+The NW platform token supports the freshness models for attestation Evidence based on
+nonces and epoch handles ({{Section 10.2 and Section 10.3 of RFC9334}}) using
+the `arm-platform-challenge` claim to convey the nonce or epoch handle supplied by the Verifier.
+No further assumption on the specific remote attestation protocol is made.
+
+Note that use of epoch handles is constrained by the type restrictions imposed by the `eat_nonce` syntax.
+For use in NW platform token, it must be possible to encode the epoch handle as an opaque binary string between 8 and 64 octets.
+
+### Synopsis
+
+{{tbl-baseline-profile}} presents a concise view of the requirements described in the preceding sections.
+
+| Issue | Profile Definition |
+| CBOR/JSON | CBOR MUST be used  |
+| CBOR Encoding | Definite length maps and arrays MUST be used |
+| CBOR Encoding | Definite length strings MUST be used |
+| CBOR Serialization | Variant serialization MAY be used |
+| COSE Protection | COSE_Sign1 MUST be used |
+| Algorithms | {{COSE-ALGS}} SHOULD be used |
+| Detached EAT Bundle Usage | The CCA Claims set SHOULD not be carried in a Detached EAT bundle |
+| Verification Key Identification | Any identification method listed in {{Appendix F.1 of EAT}} |
+| Endorsements | See {{sec-nw-endorsements}} |
+| Freshness | nonce or epoch ID based |
+| Claims | Those defined in {{sec-nw-platform-claims}}. As per general EAT rules, the receiver MUST NOT error out on claims it does not understand. |
+{: #tbl-baseline-profile title="Baseline Profile"}
+
+
+
+## Signing key implementation alternatives
+{: #sec-signing-keys}
+
+In the NW Platform reference design, Platform Attestation Keys(PAKs) are raw public keys.
+
+Some implementations may choose to use a PAK that is a certified public key. If
+this option is taken, the value of the NW Platform Profile Definition claim
+{{sec-plat-profile-definition-claim}} MUST be altered from the reference implementation value.
+
+Where the implementation uses a CPAK that is endorsed via an X.509 certificate chain,
+the endorsement artefacts can be included in the COSE_Sign1 envelope of the NW platform
+token using parameters from CBOR Object Signing and Encryption (COSE) Header Parameters
+for Carrying and Referencing X.509 Certificates {{COSE-X509}}. It is recommended that
+this is done as follows:
+
+-  The CPAK certificate is identified by including an x5t thumbprint parameter in the COSE_Sign1 protected header.
+-  The CPAK certificate itself is then packaged within an x5chain parameter in the COSE_Sign1 unprotected header.
+-  This x5chain parameter can also include other certificates that endorse the CPAK certificate.
+
+Alternatively, the other certificates in the chain that endorses the CPAK certificate
+can be packaged in an additional entry within the RATS Conceptual Messages Wrapper {{CMW}} token
+
+## Endorsements, Reference Values and Verification Key Material
+{: #sec-nw-endorsements}
+
+The {{NW-ENDORSEMENTS}} defines a protocol based on the {{RATS-CoRIM}} data model
+that can be used to convey Normal World Platform Endorsements, Reference Values and Verification
+Key Material to the Verifier.
+
 # Security Considerations {#security}
 This specification re-uses the EAT specification and therefore the CWT specification.
 Hence, the security and privacy considerations of those specifications apply here as well.
@@ -487,4 +556,3 @@ Refer to IANA Section defined in {{CCA-TOKEN}}, for registration of the claims d
 {:numbered="false"}
 
 The authors would like to thank Paul Howard and Tamas Ban from Arm for their useful guidance that helped shape this document.
-
