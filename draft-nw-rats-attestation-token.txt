@@ -89,7 +89,13 @@ Table of Contents
        3.4.2.  Arm Platform Hash Algorithm ID
      3.5.  Verification Claims
        3.5.1.  Verification Service Indicator
-       3.5.2.  Token Encoding and Signing
+     3.6.  Reference Profile
+       3.6.1.  Token Encoding and Signing
+       3.6.2.  Freshness Model
+       3.6.3.  Synopsis
+     3.7.  Signing key implementation alternatives
+     3.8.  Endorsements, Reference Values and Verification Key
+           Material
    4.  Security Considerations
    5.  IANA Considerations
    6.  References
@@ -141,7 +147,10 @@ Table of Contents
    The terms Attester, Relying Party, Verifier, Attestation Result,
    Target Environment, Attesting Environment and Evidence are defined in
    [RFC9334].  We use the term "receiver" to refer to Relying Parties
-   and Verifiers.
+   and Verifiers.  Throughout the document, the term Normal World (NW)
+   is heavily used to refer to the security domain (layer or
+   environment), running the Attestation Client, from where the NW
+   Platform attestation token, is invoked.
 
    RoT: Root of Trust, the minimal set of software, hardware and data
    that has to be implicitly trusted in the platform - there is no
@@ -617,7 +626,9 @@ arm-platform-sw-components = (
    the hint in the same way as it would treat any other information
    provided by an external party, which includes attacker-provided data.
 
-3.5.2.  Token Encoding and Signing
+3.6.  Reference Profile
+
+3.6.1.  Token Encoding and Signing
 
    The Arm Normal World platform attestation token is encoded in CBOR
    [STD94] format.  The CBOR representation of a platform attestation
@@ -648,6 +659,96 @@ arm-platform-sw-components = (
    The NW Arm Platform token is always directly signed by the NW Arm
    Platform RoT.  Therefore, the Platform claims-set is never carried in
    a Detached EAT bundle (Section 5 of [EAT]).
+
+3.6.2.  Freshness Model
+
+   The NW platform token supports the freshness models for attestation
+   Evidence based on nonces and epoch handles (Section 10.2 and
+   Section 10.3 of [RFC9334]) using the arm-platform-challenge claim to
+   convey the nonce or epoch handle supplied by the Verifier.  No
+   further assumption on the specific remote attestation protocol is
+   made.
+
+   Note that use of epoch handles is constrained by the type
+   restrictions imposed by the eat_nonce syntax.  For use in NW platform
+   token, it must be possible to encode the epoch handle as an opaque
+   binary string between 8 and 64 octets.
+
+3.6.3.  Synopsis
+
+   Table 2 presents a concise view of the requirements described in the
+   preceding sections.
+
+    +==================+=============================================+
+    | Issue            | Profile Definition                          |
+    +==================+=============================================+
+    | CBOR/JSON        | CBOR MUST be used                           |
+    +------------------+---------------------------------------------+
+    | CBOR Encoding    | Definite length maps and arrays MUST be     |
+    |                  | used                                        |
+    +------------------+---------------------------------------------+
+    | CBOR Encoding    | Definite length strings MUST be used        |
+    +------------------+---------------------------------------------+
+    | CBOR             | Variant serialization MAY be used           |
+    | Serialization    |                                             |
+    +------------------+---------------------------------------------+
+    | COSE Protection  | COSE_Sign1 MUST be used                     |
+    +------------------+---------------------------------------------+
+    | Algorithms       | [COSE-ALGS] SHOULD be used                  |
+    +------------------+---------------------------------------------+
+    | Detached EAT     | The CCA Claims set SHOULD not be carried in |
+    | Bundle Usage     | a Detached EAT bundle                       |
+    +------------------+---------------------------------------------+
+    | Verification Key | Any identification method listed in         |
+    | Identification   | Appendix F.1 of [EAT]                       |
+    +------------------+---------------------------------------------+
+    | Endorsements     | See Section 3.8                             |
+    +------------------+---------------------------------------------+
+    | Freshness        | nonce or epoch ID based                     |
+    +------------------+---------------------------------------------+
+    | Claims           | Those defined in Section 3.  As per general |
+    |                  | EAT rules, the receiver MUST NOT error out  |
+    |                  | on claims it does not understand.           |
+    +------------------+---------------------------------------------+
+
+                        Table 2: Baseline Profile
+
+3.7.  Signing key implementation alternatives
+
+   In the NW Platform reference design, Platform Attestation Keys(PAKs)
+   are raw public keys.
+
+   Some implementations may choose to use a PAK that is a certified
+   public key.  If this option is taken, the value of the NW Platform
+   Profile Definition claim Section 3.3.1 MUST be altered from the
+   reference implementation value.
+
+   Where the implementation uses a CPAK that is endorsed via an X.509
+   certificate chain, the endorsement artefacts can be included in the
+   COSE_Sign1 envelope of the NW platform token using parameters from
+   CBOR Object Signing and Encryption (COSE) Header Parameters for
+   Carrying and Referencing X.509 Certificates [COSE-X509].  It is
+   recommended that this is done as follows:
+
+   *  The CPAK certificate is identified by including an x5t thumbprint
+      parameter in the COSE_Sign1 protected header.
+
+   *  The CPAK certificate itself is then packaged within an x5chain
+      parameter in the COSE_Sign1 unprotected header.
+
+   *  This x5chain parameter can also include other certificates that
+      endorse the CPAK certificate.
+
+   Alternatively, the other certificates in the chain that endorses the
+   CPAK certificate can be packaged in an additional entry within the
+   RATS Conceptual Messages Wrapper [CMW] token
+
+3.8.  Endorsements, Reference Values and Verification Key Material
+
+   The [NW-ENDORSEMENTS] defines a protocol based on the [RATS-CoRIM]
+   data model that can be used to convey Normal World Platform
+   Endorsements, Reference Values and Verification Key Material to the
+   Verifier.
 
 4.  Security Considerations
 
@@ -757,6 +858,12 @@ arm-platform-sw-components = (
               <https://datatracker.ietf.org/doc/html/draft-ffm-rats-cca-
               token-05>.
 
+   [COSE-X509]
+              Schaad, J., "CBOR Object Signing and Encryption (COSE):
+              Header Parameters for Carrying and Referencing X.509
+              Certificates", RFC 9360, DOI 10.17487/RFC9360, February
+              2023, <https://www.rfc-editor.org/rfc/rfc9360>.
+
    [I-D.kdyxy-rats-tdx-eat-profile]
               Kostal, G., Dittakavi, S., Yeluri, R., Xia, H., and J. Yu,
               "EAT profile for Intel(r) Trust Domain Extensions (TDX)
@@ -771,6 +878,20 @@ arm-platform-sw-components = (
               Progress, Internet-Draft, draft-mandyam-rats-qwestoken-00,
               1 November 2019, <https://datatracker.ietf.org/doc/html/
               draft-mandyam-rats-qwestoken-00>.
+
+   [NW-ENDORSEMENTS]
+              Deshpande, Y., "A CoRIM Profile for Arm's Normal World
+              Attestation Endorsements", Work in Progress, Internet-
+              Draft, draft-yd-nw-rats-endorsements-00, 26 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-yd-nw-rats-
+              endorsements-00>.
+
+   [RATS-CoRIM]
+              Birkholz, H., Fossati, T., Deshpande, Y., Smith, N., and
+              W. Pan, "Concise Reference Integrity Manifest", Work in
+              Progress, Internet-Draft, draft-ietf-rats-corim-12, 1
+              November 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-rats-corim-12>.
 
    [RFC9334]  Birkholz, H., Thaler, D., Richardson, M., Smith, N., and
               W. Pan, "Remote ATtestation procedureS (RATS)

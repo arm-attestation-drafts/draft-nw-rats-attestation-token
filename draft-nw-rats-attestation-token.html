@@ -1208,10 +1208,27 @@ svg {
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.5.2.1">
                     <p id="section-toc.1-1.3.2.5.2.1.1"><a href="#section-3.5.1" class="auto internal xref">3.5.1</a>.  <a href="#name-verification-service-indica" class="internal xref">Verification Service Indicator</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.5.2.2">
-                    <p id="section-toc.1-1.3.2.5.2.2.1"><a href="#section-3.5.2" class="auto internal xref">3.5.2</a>.  <a href="#name-token-encoding-and-signing" class="internal xref">Token Encoding and Signing</a></p>
+                </ul>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.6">
+                <p id="section-toc.1-1.3.2.6.1"><a href="#section-3.6" class="auto internal xref">3.6</a>.  <a href="#name-reference-profile" class="internal xref">Reference Profile</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.6.2.1">
+                    <p id="section-toc.1-1.3.2.6.2.1.1"><a href="#section-3.6.1" class="auto internal xref">3.6.1</a>.  <a href="#name-token-encoding-and-signing" class="internal xref">Token Encoding and Signing</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.6.2.2">
+                    <p id="section-toc.1-1.3.2.6.2.2.1"><a href="#section-3.6.2" class="auto internal xref">3.6.2</a>.  <a href="#name-freshness-model" class="internal xref">Freshness Model</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.6.2.3">
+                    <p id="section-toc.1-1.3.2.6.2.3.1"><a href="#section-3.6.3" class="auto internal xref">3.6.3</a>.  <a href="#name-synopsis" class="internal xref">Synopsis</a></p>
 </li>
                 </ul>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.7">
+                <p id="section-toc.1-1.3.2.7.1"><a href="#section-3.7" class="auto internal xref">3.7</a>.  <a href="#name-signing-key-implementation-" class="internal xref">Signing key implementation alternatives</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.8">
+                <p id="section-toc.1-1.3.2.8.1"><a href="#section-3.8" class="auto internal xref">3.8</a>.  <a href="#name-endorsements-reference-valu" class="internal xref">Endorsements, Reference Values and Verification Key Material</a></p>
 </li>
             </ul>
 </li>
@@ -1270,7 +1287,10 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
 <p id="section-2-2">The reader is assumed to be familiar with the terms and concepts introduced in <span><a href="https://rfc-editor.org/rfc/rfc9334#section-4" class="relref">Section 4</a> of [<a href="#RFC9334" class="cite xref">RFC9334</a>]</span>.<a href="#section-2-2" class="pilcrow">¶</a></p>
 <p id="section-2-3">The terms Attester, Relying Party, Verifier, Attestation Result, Target Environment,
 Attesting Environment and Evidence are defined in <span>[<a href="#RFC9334" class="cite xref">RFC9334</a>]</span>.
-We use the term "receiver" to refer to Relying Parties and Verifiers.<a href="#section-2-3" class="pilcrow">¶</a></p>
+We use the term "receiver" to refer to Relying Parties and Verifiers.
+Throughout the document, the term Normal World (NW) is heavily used to refer to the
+security domain (layer or environment), running the Attestation Client,
+from where the NW Platform attestation token, is invoked.<a href="#section-2-3" class="pilcrow">¶</a></p>
 <p id="section-2-4">RoT:
       Root of Trust, the minimal set of software, hardware and data that
       has to be implicitly trusted in the platform - there is no
@@ -1289,7 +1309,7 @@ We use the term "receiver" to refer to Relying Parties and Verifiers.<a href="#s
       scheduling for other worlds.<a href="#section-2-5" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="arm-normal-world-platform-claims">
+<div id="sec-nw-platform-claims">
 <section id="section-3">
       <h2 id="name-arm-normal-world-platform-c">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-arm-normal-world-platform-c" class="section-name selfRef">Arm Normal World Platform Claims</a>
@@ -1849,19 +1869,26 @@ as it would treat any other information provided by an external party,
 which includes attacker-provided data.<a href="#section-3.5.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
+</section>
+</div>
+<div id="sec-reference-profile">
+<section id="section-3.6">
+        <h3 id="name-reference-profile">
+<a href="#section-3.6" class="section-number selfRef">3.6. </a><a href="#name-reference-profile" class="section-name selfRef">Reference Profile</a>
+        </h3>
 <div id="sec-token-encoding-and-signing">
-<section id="section-3.5.2">
+<section id="section-3.6.1">
           <h4 id="name-token-encoding-and-signing">
-<a href="#section-3.5.2" class="section-number selfRef">3.5.2. </a><a href="#name-token-encoding-and-signing" class="section-name selfRef">Token Encoding and Signing</a>
+<a href="#section-3.6.1" class="section-number selfRef">3.6.1. </a><a href="#name-token-encoding-and-signing" class="section-name selfRef">Token Encoding and Signing</a>
           </h4>
-<p id="section-3.5.2-1">The Arm Normal World platform attestation token is encoded in CBOR <span>[<a href="#STD94" class="cite xref">STD94</a>]</span> format.
+<p id="section-3.6.1-1">The Arm Normal World platform attestation token is encoded in CBOR <span>[<a href="#STD94" class="cite xref">STD94</a>]</span> format.
 The CBOR representation of a platform attestation token <span class="bcp14">MUST</span> be "valid" according to the definition in <span><a href="https://rfc-editor.org/rfc/rfc8949#section-1.2" class="relref">Section 1.2</a> of [<a href="#STD94" class="cite xref">STD94</a>]</span>.
-Besides, only definite-length strings, arrays, and maps are allowed.<a href="#section-3.5.2-1" class="pilcrow">¶</a></p>
-<p id="section-3.5.2-2">The Arm Normal World platform reference profile is designed to not emit CBOR preferred serializations (<span><a href="https://rfc-editor.org/rfc/rfc8949#section-4.1" class="relref">Section 4.1</a> of [<a href="#STD94" class="cite xref">STD94</a>]</span>).
-This profile assumes that the Verifier <span class="bcp14">MUST</span> be a variation-tolerant CBOR decoder.<a href="#section-3.5.2-2" class="pilcrow">¶</a></p>
-<p id="section-3.5.2-3">Cryptographic protection is obtained by wrapping the NW Platform claims set in a COSE
-Web Token (CWT) <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>.  The signature structure <span class="bcp14">MUST</span> be a tagged (18) COSE_Sign1 <span>[<a href="#STD96" class="cite xref">STD96</a>]</span>.<a href="#section-3.5.2-3" class="pilcrow">¶</a></p>
-<p id="section-3.5.2-4">Acknowledging the variety of markets, regulations and use cases in which the
+Besides, only definite-length strings, arrays, and maps are allowed.<a href="#section-3.6.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.6.1-2">The Arm Normal World platform reference profile is designed to not emit CBOR preferred serializations (<span><a href="https://rfc-editor.org/rfc/rfc8949#section-4.1" class="relref">Section 4.1</a> of [<a href="#STD94" class="cite xref">STD94</a>]</span>).
+This profile assumes that the Verifier <span class="bcp14">MUST</span> be a variation-tolerant CBOR decoder.<a href="#section-3.6.1-2" class="pilcrow">¶</a></p>
+<p id="section-3.6.1-3">Cryptographic protection is obtained by wrapping the NW Platform claims set in a COSE
+Web Token (CWT) <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>.  The signature structure <span class="bcp14">MUST</span> be a tagged (18) COSE_Sign1 <span>[<a href="#STD96" class="cite xref">STD96</a>]</span>.<a href="#section-3.6.1-3" class="pilcrow">¶</a></p>
+<p id="section-3.6.1-4">Acknowledging the variety of markets, regulations and use cases in which the
 NW platform attestation token can be used, the baseline profile does not impose any
 strong requirement on the cryptographic algorithms that need to be supported by
 Attesters and Verifiers.  The flexibility provided by the COSE format should be
@@ -1869,11 +1896,134 @@ sufficient to deal with the level of cryptographic agility needed to adapt to
 specific use cases.  It is <span class="bcp14">RECOMMENDED</span> that commonly adopted algorithms are
 used, such as those discussed in <span>[<a href="#COSE-ALGS" class="cite xref">COSE-ALGS</a>]</span>.  It is expected that receivers
 will accept a wider range of algorithms, while Attesters would produce platform tokens
-using only one such algorithm.<a href="#section-3.5.2-4" class="pilcrow">¶</a></p>
-<p id="section-3.5.2-5">The NW Arm Platform token is always directly signed by the NW Arm Platform RoT.
-Therefore, the Platform claims-set is never carried in a Detached EAT bundle (<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-rats-eat-31#section-5" class="relref">Section 5</a> of [<a href="#EAT" class="cite xref">EAT</a>]</span>).<a href="#section-3.5.2-5" class="pilcrow">¶</a></p>
+using only one such algorithm.<a href="#section-3.6.1-4" class="pilcrow">¶</a></p>
+<p id="section-3.6.1-5">The NW Arm Platform token is always directly signed by the NW Arm Platform RoT.
+Therefore, the Platform claims-set is never carried in a Detached EAT bundle (<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-rats-eat-31#section-5" class="relref">Section 5</a> of [<a href="#EAT" class="cite xref">EAT</a>]</span>).<a href="#section-3.6.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
+<div id="freshness-model">
+<section id="section-3.6.2">
+          <h4 id="name-freshness-model">
+<a href="#section-3.6.2" class="section-number selfRef">3.6.2. </a><a href="#name-freshness-model" class="section-name selfRef">Freshness Model</a>
+          </h4>
+<p id="section-3.6.2-1">The NW platform token supports the freshness models for attestation Evidence based on
+nonces and epoch handles (Section <a href="https://rfc-editor.org/rfc/rfc9334#section-10.2" class="relref">10.2</a> and Section <a href="https://rfc-editor.org/rfc/rfc9334#section-10.3" class="relref">10.3</a> of <span>[<a href="#RFC9334" class="cite xref">RFC9334</a>]</span>) using
+the <code>arm-platform-challenge</code> claim to convey the nonce or epoch handle supplied by the Verifier.
+No further assumption on the specific remote attestation protocol is made.<a href="#section-3.6.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.6.2-2">Note that use of epoch handles is constrained by the type restrictions imposed by the <code>eat_nonce</code> syntax.
+For use in NW platform token, it must be possible to encode the epoch handle as an opaque binary string between 8 and 64 octets.<a href="#section-3.6.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="synopsis">
+<section id="section-3.6.3">
+          <h4 id="name-synopsis">
+<a href="#section-3.6.3" class="section-number selfRef">3.6.3. </a><a href="#name-synopsis" class="section-name selfRef">Synopsis</a>
+          </h4>
+<p id="section-3.6.3-1"><a href="#tbl-baseline-profile" class="auto internal xref">Table 2</a> presents a concise view of the requirements described in the preceding sections.<a href="#section-3.6.3-1" class="pilcrow">¶</a></p>
+<span id="name-baseline-profile"></span><div id="tbl-baseline-profile">
+<table class="center" id="table-2">
+            <caption>
+<a href="#table-2" class="selfRef">Table 2</a>:
+<a href="#name-baseline-profile" class="selfRef">Baseline Profile</a>
+            </caption>
+<thead>
+              <tr>
+                <th class="text-left" rowspan="1" colspan="1">Issue</th>
+                <th class="text-left" rowspan="1" colspan="1">Profile Definition</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">CBOR/JSON</td>
+                <td class="text-left" rowspan="1" colspan="1">CBOR <span class="bcp14">MUST</span> be used</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">CBOR Encoding</td>
+                <td class="text-left" rowspan="1" colspan="1">Definite length maps and arrays <span class="bcp14">MUST</span> be used</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">CBOR Encoding</td>
+                <td class="text-left" rowspan="1" colspan="1">Definite length strings <span class="bcp14">MUST</span> be used</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">CBOR Serialization</td>
+                <td class="text-left" rowspan="1" colspan="1">Variant serialization <span class="bcp14">MAY</span> be used</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">COSE Protection</td>
+                <td class="text-left" rowspan="1" colspan="1">COSE_Sign1 <span class="bcp14">MUST</span> be used</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">Algorithms</td>
+                <td class="text-left" rowspan="1" colspan="1">
+                  <span>[<a href="#COSE-ALGS" class="cite xref">COSE-ALGS</a>]</span> <span class="bcp14">SHOULD</span> be used</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">Detached EAT Bundle Usage</td>
+                <td class="text-left" rowspan="1" colspan="1">The CCA Claims set <span class="bcp14">SHOULD</span> not be carried in a Detached EAT bundle</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">Verification Key Identification</td>
+                <td class="text-left" rowspan="1" colspan="1">Any identification method listed in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-rats-eat-31#appendix-F.1" class="relref">Appendix F.1</a> of [<a href="#EAT" class="cite xref">EAT</a>]</span>
+</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">Endorsements</td>
+                <td class="text-left" rowspan="1" colspan="1">See <a href="#sec-nw-endorsements" class="auto internal xref">Section 3.8</a>
+</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">Freshness</td>
+                <td class="text-left" rowspan="1" colspan="1">nonce or epoch ID based</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">Claims</td>
+                <td class="text-left" rowspan="1" colspan="1">Those defined in <a href="#sec-nw-platform-claims" class="auto internal xref">Section 3</a>. As per general EAT rules, the receiver <span class="bcp14">MUST NOT</span> error out on claims it does not understand.</td>
+              </tr>
+            </tbody>
+          </table>
+</div>
+</section>
+</div>
+</section>
+</div>
+<div id="sec-signing-keys">
+<section id="section-3.7">
+        <h3 id="name-signing-key-implementation-">
+<a href="#section-3.7" class="section-number selfRef">3.7. </a><a href="#name-signing-key-implementation-" class="section-name selfRef">Signing key implementation alternatives</a>
+        </h3>
+<p id="section-3.7-1">In the NW Platform reference design, Platform Attestation Keys(PAKs) are raw public keys.<a href="#section-3.7-1" class="pilcrow">¶</a></p>
+<p id="section-3.7-2">Some implementations may choose to use a PAK that is a certified public key. If
+this option is taken, the value of the NW Platform Profile Definition claim
+<a href="#sec-plat-profile-definition-claim" class="auto internal xref">Section 3.3.1</a> <span class="bcp14">MUST</span> be altered from the reference implementation value.<a href="#section-3.7-2" class="pilcrow">¶</a></p>
+<p id="section-3.7-3">Where the implementation uses a CPAK that is endorsed via an X.509 certificate chain,
+the endorsement artefacts can be included in the COSE_Sign1 envelope of the NW platform
+token using parameters from CBOR Object Signing and Encryption (COSE) Header Parameters
+for Carrying and Referencing X.509 Certificates <span>[<a href="#COSE-X509" class="cite xref">COSE-X509</a>]</span>. It is recommended that
+this is done as follows:<a href="#section-3.7-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.7-4.1">
+            <p id="section-3.7-4.1.1">The CPAK certificate is identified by including an x5t thumbprint parameter in the COSE_Sign1 protected header.<a href="#section-3.7-4.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.7-4.2">
+            <p id="section-3.7-4.2.1">The CPAK certificate itself is then packaged within an x5chain parameter in the COSE_Sign1 unprotected header.<a href="#section-3.7-4.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.7-4.3">
+            <p id="section-3.7-4.3.1">This x5chain parameter can also include other certificates that endorse the CPAK certificate.<a href="#section-3.7-4.3.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-3.7-5">Alternatively, the other certificates in the chain that endorses the CPAK certificate
+can be packaged in an additional entry within the RATS Conceptual Messages Wrapper <span>[<a href="#CMW" class="cite xref">CMW</a>]</span> token<a href="#section-3.7-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="sec-nw-endorsements">
+<section id="section-3.8">
+        <h3 id="name-endorsements-reference-valu">
+<a href="#section-3.8" class="section-number selfRef">3.8. </a><a href="#name-endorsements-reference-valu" class="section-name selfRef">Endorsements, Reference Values and Verification Key Material</a>
+        </h3>
+<p id="section-3.8-1">The <span>[<a href="#NW-ENDORSEMENTS" class="cite xref">NW-ENDORSEMENTS</a>]</span> defines a protocol based on the <span>[<a href="#RATS-CoRIM" class="cite xref">RATS-CoRIM</a>]</span> data model
+that can be used to convey Normal World Platform Endorsements, Reference Values and Verification
+Key Material to the Verifier.<a href="#section-3.8-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1979,6 +2129,10 @@ Refer to IANA Section defined in <span>[<a href="#CCA-TOKEN" class="cite xref">C
         <dd>
 <span class="refAuthor">Frost, S.</span>, <span class="refAuthor">Fossati, T.</span>, <span class="refAuthor">Deshpande, Y.</span>, and <span class="refAuthor">G. Mandyam</span>, <span class="refTitle">"Arm's Confidential Compute Architecture Reference Attestation Token"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ffm-rats-cca-token-05</span>, <time datetime="2026-11-26" class="refDate">26 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ffm-rats-cca-token-05">https://datatracker.ietf.org/doc/html/draft-ffm-rats-cca-token-05</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="COSE-X509">[COSE-X509]</dt>
+        <dd>
+<span class="refAuthor">Schaad, J.</span>, <span class="refTitle">"CBOR Object Signing and Encryption (COSE): Header Parameters for Carrying and Referencing X.509 Certificates"</span>, <span class="seriesInfo">RFC 9360</span>, <span class="seriesInfo">DOI 10.17487/RFC9360</span>, <time datetime="2023-02" class="refDate">February 2023</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9360">https://www.rfc-editor.org/rfc/rfc9360</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="I-D.kdyxy-rats-tdx-eat-profile">[I-D.kdyxy-rats-tdx-eat-profile]</dt>
         <dd>
 <span class="refAuthor">Kostal, G.</span>, <span class="refAuthor">Dittakavi, S.</span>, <span class="refAuthor">Yeluri, R.</span>, <span class="refAuthor">Xia, H.</span>, and <span class="refAuthor">J. Yu</span>, <span class="refTitle">"EAT profile for Intel(r) Trust Domain Extensions (TDX) attestation result"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-kdyxy-rats-tdx-eat-profile-02</span>, <time datetime="2024-12-13" class="refDate">13 December 2024</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-kdyxy-rats-tdx-eat-profile-02">https://datatracker.ietf.org/doc/html/draft-kdyxy-rats-tdx-eat-profile-02</a>&gt;</span>. </dd>
@@ -1986,6 +2140,14 @@ Refer to IANA Section defined in <span>[<a href="#CCA-TOKEN" class="cite xref">C
 <dt id="I-D.mandyam-rats-qwestoken">[I-D.mandyam-rats-qwestoken]</dt>
         <dd>
 <span class="refAuthor">Mandyam, G.</span>, <span class="refAuthor">Sekhar, V.</span>, and <span class="refAuthor">S. Mohammed</span>, <span class="refTitle">"The Qualcomm Wireless Edge Services (QWES) Attestation Token"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-mandyam-rats-qwestoken-00</span>, <time datetime="2019-11-01" class="refDate">1 November 2019</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-mandyam-rats-qwestoken-00">https://datatracker.ietf.org/doc/html/draft-mandyam-rats-qwestoken-00</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="NW-ENDORSEMENTS">[NW-ENDORSEMENTS]</dt>
+        <dd>
+<span class="refAuthor">Deshpande, Y.</span>, <span class="refTitle">"A CoRIM Profile for Arm's Normal World Attestation Endorsements"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-yd-nw-rats-endorsements-00</span>, <time datetime="2026-11-26" class="refDate">26 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-yd-nw-rats-endorsements-00">https://datatracker.ietf.org/doc/html/draft-yd-nw-rats-endorsements-00</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RATS-CoRIM">[RATS-CoRIM]</dt>
+        <dd>
+<span class="refAuthor">Birkholz, H.</span>, <span class="refAuthor">Fossati, T.</span>, <span class="refAuthor">Deshpande, Y.</span>, <span class="refAuthor">Smith, N.</span>, and <span class="refAuthor">W. Pan</span>, <span class="refTitle">"Concise Reference Integrity Manifest"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-rats-corim-12</span>, <time datetime="2026-11-01" class="refDate">1 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-rats-corim-12">https://datatracker.ietf.org/doc/html/draft-ietf-rats-corim-12</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9334">[RFC9334]</dt>
       <dd>
