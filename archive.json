@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-29T05:17:27.891378+00:00",
+  "timestamp": "2026-12-01T13:57:43.300471+00:00",
   "repo": "arm-attestation-drafts/draft-nw-rats-attestation-token",
   "labels": [
     {
@@ -54,7 +54,24 @@
       "color": "ffffff"
     }
   ],
-  "issues": [],
+  "issues": [
+    {
+      "number": 2,
+      "id": "I_kwDOV4wizs8AAAABj1uz2g",
+      "title": "Define Platform Config feature mask for Normal World profile",
+      "url": "https://github.com/arm-attestation-drafts/draft-nw-rats-attestation-token/issues/2",
+      "state": "OPEN",
+      "author": "yogeshbdeshpande",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Define the Platform Config Mask for NW Platform Evidence.\n",
+      "createdAt": "2026-11-30T15:42:28Z",
+      "updatedAt": "2026-11-30T15:42:28Z",
+      "closedAt": null,
+      "comments": []
+    }
+  ],
   "pulls": [
     {
       "number": 1,
@@ -104,6 +121,118 @@
           ]
         }
       ]
+    },
+    {
+      "number": 3,
+      "id": "PR_kwDOV4wizs8AAAABS-0ahQ",
+      "title": "Tidy up TODOs",
+      "url": "https://github.com/arm-attestation-drafts/draft-nw-rats-attestation-token/pull/3",
+      "state": "MERGED",
+      "author": "yogeshbdeshpande",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-11-30T15:57:23Z",
+      "updatedAt": "2026-11-30T15:58:54Z",
+      "baseRepository": "arm-attestation-drafts/draft-nw-rats-attestation-token",
+      "baseRefName": "main",
+      "baseRefOid": "c9f69aaf429432f7499bcda0102c64e8a3a84cfc",
+      "headRepository": "arm-attestation-drafts/draft-nw-rats-attestation-token",
+      "headRefName": "few-enhancements",
+      "headRefOid": "b8551875132d33cad449f73d2dc54711cb615eb8",
+      "closedAt": "2026-11-30T15:58:50Z",
+      "mergedAt": "2026-11-30T15:58:50Z",
+      "mergedBy": "yogeshbdeshpande",
+      "mergeCommit": {
+        "oid": "000e26b0372c9380147638274e2a7b4f14ad5437"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 4,
+      "id": "PR_kwDOV4wizs8AAAABTMPMaQ",
+      "title": "Add signing",
+      "url": "https://github.com/arm-attestation-drafts/draft-nw-rats-attestation-token/pull/4",
+      "state": "MERGED",
+      "author": "yogeshbdeshpande",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-01T09:29:30Z",
+      "updatedAt": "2026-12-01T09:34:27Z",
+      "baseRepository": "arm-attestation-drafts/draft-nw-rats-attestation-token",
+      "baseRefName": "main",
+      "baseRefOid": "000e26b0372c9380147638274e2a7b4f14ad5437",
+      "headRepository": "arm-attestation-drafts/draft-nw-rats-attestation-token",
+      "headRefName": "add-signing",
+      "headRefOid": "15edaa1f65b433fe3d59af2f5f2416b0d822ddb3",
+      "closedAt": "2026-12-01T09:34:23Z",
+      "mergedAt": "2026-12-01T09:34:23Z",
+      "mergedBy": "yogeshbdeshpande",
+      "mergeCommit": {
+        "oid": "bca111c669e6ea7e6ad2420e5b5d921923a3aa24"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 5,
+      "id": "PR_kwDOV4wizs8AAAABTMhN4A",
+      "title": "Fix minor corrections",
+      "url": "https://github.com/arm-attestation-drafts/draft-nw-rats-attestation-token/pull/5",
+      "state": "MERGED",
+      "author": "yogeshbdeshpande",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-01T09:48:43Z",
+      "updatedAt": "2026-12-01T09:49:19Z",
+      "baseRepository": "arm-attestation-drafts/draft-nw-rats-attestation-token",
+      "baseRefName": "main",
+      "baseRefOid": "bca111c669e6ea7e6ad2420e5b5d921923a3aa24",
+      "headRepository": "arm-attestation-drafts/draft-nw-rats-attestation-token",
+      "headRefName": "minor-edits",
+      "headRefOid": "16e60daae18590b0b8e631875b225e2fa389c495",
+      "closedAt": "2026-12-01T09:49:16Z",
+      "mergedAt": "2026-12-01T09:49:16Z",
+      "mergedBy": "yogeshbdeshpande",
+      "mergeCommit": {
+        "oid": "e4b9763cb00b008bac9c8ebb4db63a84654873e3"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 6,
+      "id": "PR_kwDOV4wizs8AAAABTNbxYA",
+      "title": "Add alternative signing scheme",
+      "url": "https://github.com/arm-attestation-drafts/draft-nw-rats-attestation-token/pull/6",
+      "state": "MERGED",
+      "author": "yogeshbdeshpande",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-01T10:48:12Z",
+      "updatedAt": "2026-12-01T10:49:08Z",
+      "baseRepository": "arm-attestation-drafts/draft-nw-rats-attestation-token",
+      "baseRefName": "main",
+      "baseRefOid": "e4b9763cb00b008bac9c8ebb4db63a84654873e3",
+      "headRepository": "arm-attestation-drafts/draft-nw-rats-attestation-token",
+      "headRefName": "alternative-signing",
+      "headRefOid": "3237679f2e68ad7acf99abb5c750213760f11124",
+      "closedAt": "2026-12-01T10:49:04Z",
+      "mergedAt": "2026-12-01T10:49:04Z",
+      "mergedBy": "yogeshbdeshpande",
+      "mergeCommit": {
+        "oid": "3bd65af57d65b69e3fb65ed456b9a96092d56ceb"
+      },
+      "comments": [],
+      "reviews": []
     }
   ]
 }
