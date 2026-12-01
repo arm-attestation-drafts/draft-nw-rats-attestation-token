@@ -164,9 +164,9 @@ Table of Contents
    The set of claims for the Arm Normal World Platform token are as
    follows:
 
-   arm-platform-claims = (arm-platform-claim-map)
+   arm-platform-claims = (arm-platform-claims-map)
 
-   arm-platform-claim-map = {
+   arm-platform-claims-map = {
        arm-platform-profile
        arm-platform-challenge
        arm-platform-implementation-id
@@ -192,8 +192,8 @@ Table of Contents
    token.
 
    The [EAT] eat_nonce (claim key 10) is used.  Since the EAT nonce
-   claim offers flexiblity for different attestation technologies, this
-   specifications applies the following constraints to the nonce-type:
+   claim offers flexibility for different attestation technologies, this
+   specification applies the following constraints to the nonce-type:
 
    *  The length MUST be either 32, 48, or 64 bytes.
 
@@ -208,7 +208,7 @@ Table of Contents
 
 3.2.  Target Identification Claims
 
-   These claims establishes the identity of the Arm platform.
+   These claims establish the identity of the Arm platform.
 
 3.2.1.  Arm Platform Implementation ID
 
@@ -312,7 +312,7 @@ arm-platform-implementation-id = (
    A non debugged Arm platform will be in arm-platform-lifecycle-secured
    state.
 
-   This claim MUST be present in a CCA Platform attestation token.
+   This claim MUST be present in a Arm NW Platform attestation token.
 
    The CDDL representation is shown below.  Table 1 provides the
    mappings between the lifecycle states and the associated description.
@@ -379,13 +379,13 @@ arm-platform-lifecycle = (
    The layout and encoding of this information is IMPLEMENTATION
    DEFINED.
 
-   An attestation verifier should use information from the an
-   attestation profile document applicable to the implementation to
-   understand the IMPLEMENTATION DEFINED choices made for this field.
-   Reference values can be accompanied by a bitmask identifying the
-   relevant portion of the platform config claim.
+   An attestation verifier should use information from an attestation
+   profile document applicable to the implementation to understand the
+   IMPLEMENTATION DEFINED choices made for this field.  Reference values
+   can be accompanied by a bitmask identifying the relevant portion of
+   the platform config claim.
 
-   This claim MUST be present in a Arm Platform attestation token.
+   This claim MUST be present in an Arm NW Platform attestation token.
 
    arm-platform-config-label = 2401 ; Arm platform config
 
@@ -421,7 +421,7 @@ arm-platform-lifecycle = (
    In this profile, it is the Normal World Caller ID value (value=X),
    set in this claim.
 
-   The Arm platform client ID claim MUST be present in a CCA platform
+   The Arm platform client ID claim MUST be present in a NW platform
    token.
 
    arm-platform-client-id-label = 2394 ; Arm platform namespace
@@ -485,7 +485,7 @@ arm-platform-tbb-rotpk = (
    attesting endpoint.  Therefore, a relying party is not expected to
    understand the Software Components claim.  Instead, it is for the
    Verifier to check this claim against the available Reference Values
-   and provide an answer in form of an "high level" Attestation Result,
+   and provide an answer in form of a "high level" Attestation Result,
    which may or may not include the original Software Components claim.
 
 arm-platform-sw-components-label = 2399 ; Arm platform software components
@@ -508,7 +508,7 @@ arm-platform-sw-components = (
 
    The Component Type attribute (key=1) is a short string representing
    the role of this software component.  This attribute is intended for
-   use as a hint to help the verifier understand how to evaluate the CCA
+   use as a hint to help the verifier understand how to evaluate the NW
    platform software component measurement value.
 
    This attribute is optional in an Arm Platform software component.
@@ -622,7 +622,7 @@ arm-platform-sw-components = (
    The Arm Normal World platform attestation token is encoded in CBOR
    [STD94] format.  The CBOR representation of a platform attestation
    token MUST be "valid" according to the definition in Section 1.2 of
-   [STD94].  Besides, only definite-length string, arrays, and maps are
+   [STD94].  Besides, only definite-length strings, arrays, and maps are
    allowed.
 
    The Arm Normal World platform reference profile is designed to not
@@ -656,12 +656,12 @@ arm-platform-sw-components = (
    those specifications apply here as well.
 
    Attestation tokens contain information that may be unique to a device
-   and therefore they may allow signaling out an individual device for
+   and therefore they may allow singling out an individual device for
    tracking purposes.  Deployments that have privacy requirements must
    take appropriate measures such as provision anonymous/pseudonym keys
-   for Claims or end to end caims encryption.
+   for Claims or end to end claims encryption.
 
-   Ay specific solution is beyond the scope of this specification.
+   Any specific solution is beyond the scope of this specification.
 
 5.  IANA Considerations
 
