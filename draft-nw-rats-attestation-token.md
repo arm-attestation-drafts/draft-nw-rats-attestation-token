@@ -71,7 +71,7 @@ informative:
   RFC9334: rats-arch
   I-D.kdyxy-rats-tdx-eat-profile:
   I-D.mandyam-rats-qwestoken:
-
+  CCA-TOKEN:  I-D.draft-ffm-rats-cca-token
 entity:
   SELF: "RFCthis"
 
@@ -214,7 +214,7 @@ This allows a receiver to assign the intended semantics to the rest of the claim
 The EAT `eat_profile` (claim key 265) is used.
 
 The format of the Arm platform profile claim is defined as a text string of value
-"tag:arm.com,2026:cca_platform#2.0.0".
+"tag:arm.com,2026:arm_nw_platform#1.0.0".
 
 This claim MUST be present in an Arm Platform attestation token.
 
@@ -444,19 +444,49 @@ as it would treat any other information provided by an external party,
 which includes attacker-provided data.
 
 
+### Token Encoding and Signing
+{: #sec-token-encoding-and-signing}
+
+The Arm Normal World platform attestation token is encoded in CBOR {{STD94}} format.
+The CBOR representation of a platform attestation token MUST be "valid" according to the definition in {{Section 1.2 of STD94}}.
+Besides, only definite-length string, arrays, and maps are allowed.
+
+The Arm Normal World platform reference profile is designed to not emit CBOR preferred serializations ({{Section 4.1 of STD94}}).
+This profile assumes that the Verifier MUST be a variation-tolerant CBOR decoder.
+
+Cryptographic protection is obtained by wrapping the NW Platform claims set in a COSE
+Web Token (CWT) {{!RFC8392}}.  The signature structure MUST be a tagged (18) COSE_Sign1 {{STD96}}.
+
+Acknowledging the variety of markets, regulations and use cases in which the
+NW platform attestation token can be used, the baseline profile does not impose any
+strong requirement on the cryptographic algorithms that need to be supported by
+Attesters and Verifiers.  The flexibility provided by the COSE format should be
+sufficient to deal with the level of cryptographic agility needed to adapt to
+specific use cases.  It is RECOMMENDED that commonly adopted algorithms are
+used, such as those discussed in {{COSE-ALGS}}.  It is expected that receivers
+will accept a wider range of algorithms, while Attesters would produce platform tokens
+using only one such algorithm.
+
+The NW Arm Platform token is always directly signed by the NW Arm Platform RoT.
+Therefore, the Platform claims-set is never carried in a Detached EAT bundle ({{Section 5 of EAT}}).
+
 # Security Considerations {#security}
+This specification re-uses the EAT specification and therefore the CWT specification.
+Hence, the security and privacy considerations of those specifications apply here as well.
 
-TODO Security
+Attestation tokens contain information that may be unique to a device and therefore they may allow signaling out an individual device for tracking purposes.
+Deployments that have privacy requirements must take appropriate measures such as provision anonymous/pseudonym keys for Claims or end to end caims encryption.
 
+Ay specific solution is beyond the scope of this specification.
 
 # IANA Considerations {#iana}
-
-This document has no IANA actions.
-
+As of Revision 00, the NW Arm platform token claims set defined in this profile, shares the same labels as defined in the {{CCA-TOKEN}}.
+Refer to IANA Section defined in {{CCA-TOKEN}}, for registration of the claims defined in this specification.
 
 --- back
 
 # Acknowledgments
 {:numbered="false"}
 
-TODO acknowledge.
+The authors would like to thank Paul Howard and Tamas Ban from Arm for their useful guidance that helped shape this document.
+
