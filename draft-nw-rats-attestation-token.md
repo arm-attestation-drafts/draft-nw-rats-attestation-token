@@ -499,7 +499,7 @@ For use in NW platform token, it must be possible to encode the epoch handle as 
 | CBOR Serialization | Variant serialization MAY be used |
 | COSE Protection | COSE_Sign1 MUST be used |
 | Algorithms | {{COSE-ALGS}} SHOULD be used |
-| Detached EAT Bundle Usage | The CCA Claims set SHOULD not be carried in a Detached EAT bundle |
+| Detached EAT Bundle Usage | The NW Platform Claims set SHOULD not be carried in a Detached EAT bundle |
 | Verification Key Identification | Any identification method listed in {{Appendix F.1 of EAT}} |
 | Endorsements | See {{sec-nw-endorsements}} |
 | Freshness | nonce or epoch ID based |
