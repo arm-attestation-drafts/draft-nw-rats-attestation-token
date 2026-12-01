@@ -696,8 +696,8 @@ arm-platform-sw-components = (
     +------------------+---------------------------------------------+
     | Algorithms       | [COSE-ALGS] SHOULD be used                  |
     +------------------+---------------------------------------------+
-    | Detached EAT     | The CCA Claims set SHOULD not be carried in |
-    | Bundle Usage     | a Detached EAT bundle                       |
+    | Detached EAT     | The NW Platform Claims set SHOULD not be    |
+    | Bundle Usage     | carried in a Detached EAT bundle            |
     +------------------+---------------------------------------------+
     | Verification Key | Any identification method listed in         |
     | Identification   | Appendix F.1 of [EAT]                       |
