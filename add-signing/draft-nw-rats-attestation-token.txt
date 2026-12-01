@@ -667,8 +667,8 @@ arm-platform-sw-components = (
 
    As of Revision 00, the NW Arm platform token claims set defined in
    this profile, shares the same labels as defined in the [CCA-TOKEN].
-   Refer to IANA Section defined in [CCA-TOKEN], apply to these claims
-   set.
+   Refer to IANA Section defined in [CCA-TOKEN], for registration of the
+   claims defined in this specification.
 
 6.  References
 
