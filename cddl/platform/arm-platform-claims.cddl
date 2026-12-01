@@ -1,6 +1,6 @@
-arm-platform-claims = (arm-platform-claim-map)
+arm-platform-claims = (arm-platform-claims-map)
 
-arm-platform-claim-map = {
+arm-platform-claims-map = {
     arm-platform-profile
     arm-platform-challenge
     arm-platform-implementation-id
