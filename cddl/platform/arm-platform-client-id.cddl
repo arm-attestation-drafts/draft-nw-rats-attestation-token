@@ -1,9 +1,9 @@
 arm-platform-client-id-label = 2394 ; Arm platform namespace
 
-arm-platform-client-id-nw = 0 ;
+arm-platform-client-id-nwsd = 0 ; Normal World Security Domain
 
 arm-platform-client-id-type =
-    arm-platform-client-id-rmsd
+    arm-platform-client-id-nwsd
 
 arm-platform-client-id = (
     arm-platform-client-id-label => arm-platform-client-id-type
