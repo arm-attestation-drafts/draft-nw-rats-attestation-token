@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-01T13:57:43.300471+00:00",
+  "timestamp": "2026-12-03T23:26:58.222650+00:00",
   "repo": "arm-attestation-drafts/draft-nw-rats-attestation-token",
   "labels": [
     {
@@ -233,6 +233,48 @@
       },
       "comments": [],
       "reviews": []
+    },
+    {
+      "number": 7,
+      "id": "PR_kwDOV4wizs8AAAABT5FSjQ",
+      "title": "Minor wording changes to intro plus fix client-id CDDL",
+      "url": "https://github.com/arm-attestation-drafts/draft-nw-rats-attestation-token/pull/7",
+      "state": "MERGED",
+      "author": "SimonFrost-Arm",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Altered introduction text to clarify that NW requests token rather than generating it\n\nAlso fix for client-id CDDL for remnant of RMSD.\n",
+      "createdAt": "2026-12-03T15:49:14Z",
+      "updatedAt": "2026-12-03T16:23:45Z",
+      "baseRepository": "arm-attestation-drafts/draft-nw-rats-attestation-token",
+      "baseRefName": "main",
+      "baseRefOid": "c1544cc65857edf4e1ebbc9f802a85797df5ee6d",
+      "headRepository": "arm-attestation-drafts/draft-nw-rats-attestation-token",
+      "headRefName": "nw-minorfix",
+      "headRefOid": "2c1f74f58eb76978dfc66ed3b9a83a004977e4e6",
+      "closedAt": "2026-12-03T16:23:44Z",
+      "mergedAt": "2026-12-03T16:23:44Z",
+      "mergedBy": "yogeshbdeshpande",
+      "mergeCommit": {
+        "oid": "095727c68caf606cbe8f5c477d394c7bb696191e"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOV4wizs8AAAABb_13EA",
+          "commit": {
+            "abbreviatedOid": "2c1f74f"
+          },
+          "author": "yogeshbdeshpande",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "LGTM!",
+          "createdAt": "2026-12-03T16:23:36Z",
+          "updatedAt": "2026-12-03T16:23:36Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
