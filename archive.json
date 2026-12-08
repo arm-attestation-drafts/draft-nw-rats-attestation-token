@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-03T23:26:58.222650+00:00",
+  "timestamp": "2026-12-08T09:36:03.294224+00:00",
   "repo": "arm-attestation-drafts/draft-nw-rats-attestation-token",
   "labels": [
     {
@@ -246,7 +246,7 @@
       "labels": [],
       "body": "Altered introduction text to clarify that NW requests token rather than generating it\n\nAlso fix for client-id CDDL for remnant of RMSD.\n",
       "createdAt": "2026-12-03T15:49:14Z",
-      "updatedAt": "2026-12-03T16:23:45Z",
+      "updatedAt": "2026-12-07T12:52:34Z",
       "baseRepository": "arm-attestation-drafts/draft-nw-rats-attestation-token",
       "baseRefName": "main",
       "baseRefOid": "c1544cc65857edf4e1ebbc9f802a85797df5ee6d",
